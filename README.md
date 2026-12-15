@@ -9,6 +9,8 @@ King Kong climbs a burning Empire State Building in third person, on a dark, rea
 
 ## Goals
 
+**Where I started:** I came into this project as a beginner in animation who had never built a third-person camera, timer-driven gameplay or a Maya → game-engine pipeline. My earlier work was mainly 3D modeling.
+
 From the [proposal](PROPOSAL.md):
 
 - **Make a complete, playable game** around one core loop: stay ahead of the fire, follow the cries for help, dodge the sprays, and save people before they fall.
@@ -23,9 +25,13 @@ From the [proposal](PROPOSAL.md):
 
 ## How to run
 
-1. Open Godot 4.7 (the version the game was made and tested in). In the Project Manager, click **Import** and pick `project.godot`.
-2. Press **F5**, then **Start** on the title screen (or press Enter).
-3. To tune the game, select the **Tuning** node in `main.tscn` and change values in the Inspector. Turn on **Start At Boss** to jump straight to the rooftop fight.
+1. Get the project: on this repository's page click **Code → Download ZIP** and unzip it, or run `git clone https://github.com/Crodie315/Project2_Final.git`.
+2. Install [Godot 4.7](https://godotengine.org/download) (the standard version; the game uses GDScript only, not C#).
+3. In Godot's Project Manager, click **Import** and pick `project.godot` from the project folder. The first import takes a minute while Godot processes the audio files.
+4. Press **F5**, then **Start** on the title screen (or press Enter).
+5. To tune the game, select the **Tuning** node in `main.tscn` and change values in the Inspector. Turn on **Start At Boss** to jump straight to the rooftop fight.
+
+Tested on Windows 11 in Godot 4.7, on a laptop with an RTX 4060. If it runs slowly, turn off **Volumetric Smoke** on the Tuning node.
 
 ### Controls
 

@@ -1,40 +1,46 @@
 # Presentation notes: Burning Empire State Building
 
-Not part of the submission; this is for Tuesday. Aim for about 5–7 minutes.
+Not part of the submission; this is for Tuesday's showcase. You have **7–8 minutes**. Share one window: the Godot game.
 
-## 1. Pitch (30 s)
-King Kong climbs a burning Empire State Building. The fire rises from below, people are trapped on all four sides, and firefighting helicopters spray water and CO₂ that hit Kong too. Get to the top and save who you can.
+Before class:
+- Open the project in Godot and run it once, so nothing is importing when you start.
+- Keep the gameplay video (https://youtu.be/eUBy87-Z-zU) open in a browser tab as a backup.
+- On a second run you can turn on **Start At Boss** on the Tuning node to jump straight to the rooftop.
 
-## 2. Play it live (2–3 min)
-Show these, in this order:
-1. **The title screen**: the rules in one screen.
-1b. **The opening cutscene**: Isaac's helicopter taunt. Let it play once.
-2. **Climbing and going around a corner**: the camera blends to the new side.
-3. **Following a HELP arrow** to someone on another side, and saving them. Say what their reward is.
-4. **A helicopter**: point at the lit-up area, then climb out of it. If you get hit by water, show the slide.
-5. **Getting higher**: it speeds up.
-6. **The rooftop Easter egg**: the boss fight against Professor Isaac (time it, or turn on *Start At Boss* to jump straight there). Let the cutscene play once (Isaac's taunt and mutation), then show a weapon pickup, jumping over a charge (Space), a dash (E E), throwing explosives (F), and interrupting a booster dose.
-7. **The victory cutscene**: Kong carries the heroine to the top and beats his chest, with the biplanes.
-8. **The end screen and score.**
+## 1. Pitch and where I started (45 s) — *the reach (35 pts)*
+- King Kong climbs a burning Empire State Building. The fire chases him up, people are trapped on all four sides, and firefighting aircraft spray water and CO₂ that hit Kong too. At the top he fights Professor Isaac.
+- Where I started: a beginner in animation; I'd never built a third-person camera, timer-driven gameplay, or a Maya → engine pipeline. Today it's a full game: climb, rescues, aircraft, a boss fight and three cutscenes.
 
-Backup plan: have the recording open in case something breaks live.
+## 2. Play it live (3–3½ min) — *you verified it (15 pts)*
+1. **Title screen and opening cutscene:** Isaac's helicopter taunt (let it play once).
+2. **Climbing and a corner:** the camera blends to the next side.
+3. **The fire chasing Kong:** stop for a moment and let it catch up. Point out the heat zone: health drops, climbing slows, "TOO HOT!".
+4. **A HELP arrow:** follow it to someone on another side and save them. Say what that type gives.
+5. **Aircraft:** a helicopter lights an area, then climb out of it (or show the water slide). Water-bomber planes' blue bands if they come.
+6. **Rooftop boss:** pre-fight cutscene, then a weapon, a dash (E E), an explosive (F), a potion, and interrupting a booster.
+7. **Victory cutscene:** Kong carries the heroine up the mast and beats his chest with the biplanes. Then the end screen and score.
 
-## 3. How it works: the part to explain (1–2 min)
+Backup: if anything breaks live, switch to the video.
+
+## 3. How it works — the part to explain (1½ min)
 **The climbing is a 2D grid wrapped around a box. There's no physics.**
-- Kong's position is just three numbers: side (0–3), column, row.
-- Moving is changing a number. A **corner** is stepping right from the last column of one side onto column 0 of the next side.
-- Everything else uses the same numbers. The fire is a row number that goes up; a helicopter hit checks "is Kong's cell inside the sprayed area?"; a rescue is "Kong's cell = the person's cell".
-- The camera's angle comes from the side, so at a corner it blends 90° to the next side, and its height follows the row.
+- Kong's position is three numbers: side (0–3), column, row. Moving changes a number; a corner is stepping from the last column of one side to column 0 of the next.
+- Everything uses the same numbers: the fire is a row that rises; a spray hit is "is Kong's cell in the sprayed area?"; a rescue is "Kong's cell = the person's cell".
+- The camera angle comes from the side, so at a corner it blends 90° to the next one, and its height follows the row.
 
 If Isaac asks about other parts:
-- **HELP arrows:** `unproject_position` turns the person's 3D position into a screen point. If they're off-screen or behind the camera, the arrow is pinned to the screen edge, pointing their way.
-- **Tuning:** every number is on one Tuning node in the Inspector. I added the pressures one at a time (fire, then rescues, then sprays) and tuned each.
-- **Difficulty:** one value, `progress` = Kong's row ÷ the number of rows, blends every setting from its "bottom" value to its "top" value.
+- **The fire chase:** it climbs at a base speed, plus extra speed for every floor Kong is ahead beyond 6. So a fast climber can't leave it behind, and it closes in when he stops.
+- **HELP arrows:** `unproject_position` turns a person's 3D position into a screen point; if it's off-screen or behind the camera, the arrow is pinned to the edge pointing their way.
+- **Tuning:** every number is on one Tuning node in the Inspector. I added the pressures one at a time and tuned each.
+- **Difficulty:** `progress` = Kong's row ÷ number of rows blends settings from their bottom value to their top value.
 
-## 4. Maya side (30 s)
-- The pipeline test: a box skinned to 3 joints with 2 clips, exported Maya → FBX → Godot. _[Say what you found: did several clips in one FBX come in as separate animations?]_
-- _[Show your Maya Kong / helicopter / building, however far along they are.]_
+## 4. What changed from the proposal, and why (1 min) — *25 pts*
+- **Planes → helicopters** (they can hover and aim); water-bomber planes came back later as a wider attack.
+- **The Spotter stalls the fire** instead of revealing everyone, because the HELP arrows already show everyone.
+- **The fire chases Kong** instead of rising at a fixed speed: a fast climber left it hundreds of metres behind.
+- **Added a rooftop boss fight** and cutscenes as a tribute to the films.
+- **Kong and the world are built in code, not Maya models.** Building placeholders in code let me change the design in seconds while playtesting. The Maya side is the pipeline test (`maya_tools/pipeline_test.py`), the route the real Kong will take. _[If you ran it, say what you found: did the two clips come in as separate animations?]_
 
-## 5. What I learned / what's next (30 s)
+## 5. What I learned and what's next (45 s)
 _[Pick one or two from the README's "What I learned", in your own words.]_
-Next: swap in the rigged Maya Kong and his animation clips, and add a grab animation.
+Next: model and rig Kong in Maya with real climb, grab and slide animations, and swap him in.
