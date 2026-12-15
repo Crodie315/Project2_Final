@@ -7,6 +7,18 @@ Godot 4.7 game, with Maya for art and the animation pipeline · [Original propos
 
 King Kong climbs a burning Empire State Building in third person, on a dark, realistic disaster night. The fire chases him up the tower, people trapped on all four sides cry for help, and firefighting aircraft spray water and CO₂ that hit Kong too. If he reaches the top, he faces the rooftop boss, Professor Isaac. The whole game is a tribute to the King Kong films.
 
+## Goals
+
+From the [proposal](PROPOSAL.md):
+
+- **Make a complete, playable game** around one core loop: stay ahead of the fire, follow the cries for help, dodge the sprays, and save people before they fall.
+- **Learn things I had never built before:**
+  - a third-person camera that follows a character around all four sides of a building;
+  - gameplay that runs on pressure and timers;
+  - on-screen prompts that guide the player to targets they can't see.
+- **Connect Maya to a game engine:** build a Maya → FBX → Godot pipeline for Kong's rig and animations.
+- **Balance several pressures at once** (rising fire, rescue timers, sprays) so the game stays tense but fair. The proposal named this as the riskiest part.
+
 ---
 
 ## How to run
